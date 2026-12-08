@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "games": {
+      "$uid": {
+        ".read": false,
+        ".write": false
+      }
+    },
+    "leaderboard": {
+      ".read": "auth != null && auth.token.email_verified === true && auth.token.email.matches(/.*@famu\\.edu$/)",
+      ".write": false
+    },
+    ".read": false,
+    ".write": false
+  }
+}
