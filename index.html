@@ -41,7 +41,18 @@ button:disabled{opacity:.5;cursor:not-allowed}.notice{background:#fff7e6;border-
 <section class="card">
 <h2>Connect to the shared game</h2>
 <label for="firebaseConfig">Firebase web app configuration (paste the config object)</label>
-<textarea id="firebaseConfig" spellcheck="false" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"https://YOUR-PROJECT-default-rtdb.firebaseio.com","projectId":"...","appId":"..."}'></textarea>
+<textarea id="firebaseConfig" spellcheck="false">
+{
+  "apiKey": "AIzaSyBvk_ZpPm0kGpCV-zm0Gqku3R7q6xAiB0E",
+  "authDomain": "erm-bingo.firebaseapp.com",
+  "databaseURL": "https://erm-bingo-default-rtdb.firebaseio.com",
+  "projectId": "erm-bingo",
+  "storageBucket": "erm-bingo.firebasestorage.app",
+  "messagingSenderId": "546781158632",
+  "appId": "1:546781158632:web:9b6774e720175923ee7d5d",
+  "measurementId": "G-P81R8Z368X"
+}
+</textarea>
 <div class="row">
 <div class="field"><label for="playerName">Your name</label><input id="playerName" maxlength="40" placeholder="Enter your name"></div>
 <div class="field"><label for="roomCode">Room code</label><input id="roomCode" maxlength="12" placeholder="Enter or create a room code"></div>
