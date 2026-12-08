@@ -1,296 +1,142 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FAMU Integrity Bingo — Shared Edition</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAMU Integrity Bingo — Play Anytime</title>
 <style>
-:root{--green:#075b35;--green2:#0b7546;--orange:#f5a623;--ink:#173326;--muted:#63756b;--paper:#f5f8f5;--line:#dce7df}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,sans-serif}
-header{background:linear-gradient(130deg,#064629,#0b7546);color:white;text-align:center;padding:28px 16px 24px;border-bottom:7px solid var(--orange)}
-header small{letter-spacing:.16em;font-weight:bold;color:#ffe1a0}h1{font-size:clamp(2rem,6vw,3rem);margin:8px 0;color:white}
-main{max-width:1000px;margin:auto;padding:22px 14px 50px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 18px;box-shadow:0 5px 18px #12351b0b}
-h2,h3{color:var(--green);margin:0 0 10px}.muted{color:var(--muted)}label{display:block;font-weight:bold;margin:10px 0 5px}
-input,textarea{width:100%;padding:12px;border:1px solid #b9cabe;border-radius:9px;font:inherit}textarea{min-height:105px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.field{flex:1;min-width:210px}
-button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
-.primary{background:var(--orange);color:#263c2e}.secondary{background:var(--green);color:white}.light{background:#edf5ef;color:var(--green)}
-button:disabled{opacity:.5;cursor:not-allowed}.notice{background:#fff7e6;border-left:4px solid var(--orange);padding:12px;border-radius:8px}
-.status{font-weight:bold;color:var(--green);min-height:24px}.hidden{display:none!important}
-.bingo-head,.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.bingo-head{margin:12px 0 6px}.bingo-head div{background:var(--orange);color:var(--green);font-weight:900;text-align:center;padding:8px;border-radius:7px}
-.square{min-height:88px;background:var(--green);color:white;border:2px solid var(--green);border-radius:9px;padding:7px 4px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:bold;font-size:.76rem;overflow-wrap:anywhere}
-.square.marked{background:var(--orange);border-color:#c48312;color:#243b2c}.square.free{background:#fce7b7;border-color:var(--orange);color:#62450c}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.stat{background:#edf5ef;border-radius:10px;padding:10px 14px;min-width:110px}.stat strong{display:block;color:var(--green);font-size:1.3rem}
-.option{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);margin:7px 0;padding:12px;border-radius:9px}.option:hover{border-color:var(--green)}
-.players{padding:9px;background:#f7faf7;border:1px solid var(--line);border-radius:8px;margin:7px 0}
-@media(max-width:600px){.card{padding:14px}.square{min-height:68px;font-size:.62rem;padding:4px 2px}.bingo-head,.board{gap:4px}}
+:root{--green:#075b35;--green2:#0b7546;--orange:#f5a623;--ink:#173326;--muted:#63756b;--paper:#f5f8f5;--line:#dce7df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,sans-serif}header{background:linear-gradient(130deg,#064629,#0b7546);color:#fff;text-align:center;padding:28px 16px 24px;border-bottom:7px solid var(--orange)}header small{letter-spacing:.13em;font-weight:bold;color:#ffe1a0}h1{font-size:clamp(2rem,6vw,3rem);margin:8px 0;color:#fff}main{max-width:1100px;margin:auto;padding:22px 14px 50px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 18px;box-shadow:0 5px 18px #12351b0b}h2,h3{color:var(--green);margin:0 0 10px}.muted{color:var(--muted)}label{display:block;font-weight:bold;margin:10px 0 5px}input{width:100%;padding:12px;border:1px solid #b9cabe;border-radius:9px;font:inherit}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.field{flex:1;min-width:220px}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}.primary{background:var(--orange);color:#263c2e}.secondary{background:var(--green);color:#fff}.light{background:#edf5ef;color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}.notice{background:#fff7e6;border-left:4px solid var(--orange);padding:12px;border-radius:8px}.status{font-weight:bold;color:var(--green);min-height:24px}.hidden{display:none!important}.bingo-head,.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.bingo-head{margin:12px 0 6px}.bingo-head div{background:var(--orange);color:var(--green);font-weight:900;text-align:center;padding:8px;border-radius:7px}.square{min-height:92px;background:var(--green);color:white;border:2px solid var(--green);border-radius:9px;padding:7px 4px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:bold;font-size:.76rem;overflow-wrap:anywhere}.square:hover{filter:brightness(1.1)}.square.marked{background:var(--orange);border-color:#c48312;color:#243b2c}.square.free{background:#fce7b7;border-color:var(--orange);color:#62450c;cursor:default}.square.selected{outline:3px solid #172f22;outline-offset:2px}.square small{opacity:.8}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.stat{background:#edf5ef;border-radius:10px;padding:10px 14px;min-width:120px}.stat strong{display:block;color:var(--green);font-size:1.3rem}.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);margin:7px 0;padding:12px;border-radius:9px}.option:hover{border-color:var(--green)}.option:disabled{opacity:.6;cursor:default}.leader-row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--line)}.rank{font-weight:900;color:var(--green)}.time{font-weight:bold;font-variant-numeric:tabular-nums}.pill{display:inline-block;background:#edf5ef;color:var(--green);border-radius:999px;padding:4px 9px;font-size:.82rem;font-weight:bold}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.question-panel{background:#f5f8f5;border-radius:12px;padding:16px;margin-top:16px}.small{font-size:.9rem}@media(max-width:600px){.card{padding:14px}.square{min-height:66px;font-size:.61rem;padding:4px 2px}.bingo-head,.board{gap:4px}.leader-row{grid-template-columns:32px 1fr auto;gap:7px}}
 </style>
 </head>
 <body>
-<header><small>FLORIDA A&M UNIVERSITY • OFFICE OF COMPLIANCE &amp; ETHICS</small>
-<h1>INTEGRITY BINGO</h1><strong style="color:#ffd36a">VIRTUAL SHARED EDITION</strong>
-<p>Know the Rules. Make the Right Choice. Play to Win!</p></header>
+<header><small>FLORIDA A&amp;M UNIVERSITY • OFFICE OF COMPLIANCE &amp; ETHICS</small><h1>INTEGRITY BINGO</h1><strong style="color:#ffd36a">PLAY ANYTIME • SELF-PACED EDITION</strong><p>Know the Rules. Make the Right Choice. Play to Win!</p></header>
 <main>
-<section class="card">
-<h2>Welcome, Rattlers!</h2>
-<p class="muted">The host calls an ethics and compliance question. Choose your answer. Correct answers mark the matching square on your randomized card. Complete five in a row, column, or diagonal to win.</p>
-<div class="notice">Live shared play requires a Firebase project. The host and players must use the same published website link and room code. Do not use this starter version to adjudicate valuable prizes without server-side answer validation.</div>
-</section>
-
-<section class="card">
-<h2>Connect to the shared game</h2>
-<label for="firebaseConfig">Firebase web app configuration (paste the config object)</label>
-<textarea id="firebaseConfig" spellcheck="false">
-{
-  "apiKey": "AIzaSyBvk_ZpPm0kGpCV-zm0Gqku3R7q6xAiB0E",
-  "authDomain": "erm-bingo.firebaseapp.com",
-  "databaseURL": "https://erm-bingo-default-rtdb.firebaseio.com",
-  "projectId": "erm-bingo",
-  "storageBucket": "erm-bingo.firebasestorage.app",
-  "messagingSenderId": "546781158632",
-  "appId": "1:546781158632:web:9b6774e720175923ee7d5d",
-  "measurementId": "G-P81R8Z368X"
-}
-</textarea>
-<div class="row">
-<div class="field"><label for="playerName">Your name</label><input id="playerName" maxlength="40" placeholder="Enter your name"></div>
-<div class="field"><label for="roomCode">Room code</label><input id="roomCode" maxlength="12" placeholder="Enter or create a room code"></div>
-</div>
-<div class="row" style="margin-top:12px">
-<button class="secondary" id="connect">Connect</button>
-<button class="primary" id="createRoom">Create host room</button>
-<button class="secondary" id="joinRoom">Join as player</button>
-</div>
-<p class="status" id="connectionStatus" aria-live="polite">Not connected.</p>
-</section>
-
-<section class="card hidden" id="hostPanel">
-<h2>Host dashboard</h2>
-<p class="muted">Call one question at a time. Players answer on their own devices.</p>
-<div class="row">
-<div class="field"><label for="questionPicker">Question</label><select id="questionPicker" style="width:100%;padding:12px;border:1px solid #b9cabe;border-radius:9px;font:inherit"></select></div>
-<button class="primary" id="callQuestion">Call question</button>
-<button class="light" id="closeQuestion">Close question</button>
-</div>
-<div class="stats"><div class="stat"><strong id="playerCount">0</strong>Players</div><div class="stat"><strong id="winnerCount">0</strong>Claimed BINGOs</div></div>
-<h3>Player progress</h3><div id="playerList" class="muted">No players yet.</div>
-<button class="light" id="resetRound" style="margin-top:12px">Reset / shuffle new round</button>
-</section>
-
-<section class="card hidden" id="playerPanel">
-<h2 id="playerTitle">Your Bingo card</h2>
-<p class="muted" id="calledQuestion">Waiting for the host to call a question…</p>
-<div id="answerOptions"></div>
-<p class="status" id="playerFeedback" aria-live="polite"></p>
-<div class="bingo-head"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div>
-<div class="board" id="playerBoard"></div>
-<div class="stats"><div class="stat"><strong id="markedCount">0/24</strong>Squares marked</div><div class="stat"><strong id="bingoState">Not yet</strong>BINGO status</div></div>
-</section>
-<footer style="text-align:center;color:#63756b">FAMU Integrity Bingo • Virtual Edition</footer>
+<section class="card"><div class="topline"><h2>Welcome, Rattlers!</h2><span class="pill">No host • No room code</span></div><p class="muted">Register with your FAMU email, verify your address, and play at your own pace. Answer all the questions you need to complete a row, column, or diagonal. Your completion time is checked by the game server and your fastest finish is shown on the leaderboard.</p><div class="notice"><b>FAMU email required:</b> You must use a verified <code>@famu.edu</code> email address. Your email is never displayed on the public leaderboard; only your display name and best completion time are shown.</div></section>
+<section class="card" id="authPanel"><h2>FAMU account</h2><div class="row"><div class="field"><label for="email">FAMU email address</label><input id="email" type="email" autocomplete="email" placeholder="you@famu.edu"></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div></div><div class="row" style="margin-top:12px"><button class="primary" id="register">Register &amp; send verification email</button><button class="secondary" id="login">Sign in</button><button class="light" id="resend">Resend verification email</button></div><p class="status" id="authStatus" aria-live="polite">Connect to the game and register or sign in.</p><p class="muted small">After registering, open the verification email from Firebase, click its link, then return here and sign in. If you don't see it, check spam/junk.</p></section>
+<section class="card hidden" id="playPanel"><div class="topline"><div><h2 id="welcomeTitle">Ready to play?</h2><p class="muted" id="signedInEmail"></p></div><button class="light" id="logout">Sign out</button></div><div class="row"><div class="field"><label for="displayName">Leaderboard display name</label><input id="displayName" maxlength="30" placeholder="Name shown on leaderboard"></div><button class="primary" id="startGame">Start a new game</button></div><p class="status" id="gameStatus" aria-live="polite">Start whenever you're ready. Your official timer begins when the server creates your card.</p><div id="gameArea" class="hidden"><div class="stats"><div class="stat"><strong id="timer">00:00</strong>Elapsed time</div><div class="stat"><strong id="markedCount">0/24</strong>Correct squares</div><div class="stat"><strong id="bingoState">Playing</strong>Game status</div></div><p class="muted small">Select any square to answer its question. A correct answer marks that square. The FREE center is already marked.</p><div class="bingo-head"><div>B</div><div>I</div><div>N</div><div>G</div><div>O</div></div><div class="board" id="board"></div><div class="question-panel hidden" id="questionPanel"><h3 id="questionTitle">Question</h3><p id="questionText"></p><div id="answerOptions"></div><p class="status" id="answerFeedback" aria-live="polite"></p></div><div class="notice hidden" id="completionPanel" style="margin-top:16px"><h2>Congratulations — BINGO!</h2><p id="completionText"></p><button class="primary" id="playAgain">Play again</button></div></div></section>
+<section class="card"><div class="topline"><div><h2>Global fastest-completion leaderboard</h2><p class="muted small">Live rankings • Best verified server-recorded time per account</p></div><span class="pill" id="leaderStatus">Waiting for sign-in</span></div><div id="leaderboard"><p class="muted">Sign in with a verified FAMU account to view the leaderboard.</p></div></section>
+<footer style="text-align:center;color:#63756b">FAMU Integrity Bingo • Self-Paced Edition</footer>
 </main>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, set, get, update, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut, onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 
-const questions = [
-{topic:"HONESTY",q:"A student notices a classmate submitting work that is not their own. Which ethical value is most relevant?",opts:["Competition","Honesty","Convenience","Popularity"],a:1,why:"Honesty means representing your own work and actions truthfully."},
-{topic:"CONFLICT OF INTEREST",q:"A university employee helps select a vendor owned by a close family member. What should the employee do?",opts:["Approve the vendor immediately","Keep the relationship private","Disclose the relationship and follow applicable procedures","Ask the vendor for a discount"],a:2,why:"Disclosing a potential conflict allows the appropriate office to assess and manage it."},
-{topic:"CONFIDENTIALITY",q:"An employee has access to confidential student records. What is appropriate?",opts:["Share them with friends","Access or disclose them only when authorized for a legitimate purpose","Post them online","Save them on a public computer"],a:1,why:"Confidential information should be accessed and shared only as authorized and needed for legitimate work."},
-{topic:"PHISHING",q:"You receive an email asking for your FAMU password through an unfamiliar link. What should you do?",opts:["Click the link","Reply with your password","Ignore security concerns","Avoid the link and report the suspicious message through approved channels"],a:3,why:"Do not provide credentials through suspicious links. Use approved IT/security reporting channels."},
-{topic:"REPORTING",q:"You witness possible misconduct involving university resources. What is the responsible action?",opts:["Ignore it","Share rumors with classmates","Use an appropriate university reporting channel","Post accusations on social media"],a:2,why:"Use an established reporting channel and provide factual information rather than spreading rumors."},
-{topic:"GIFTS",q:"A vendor offers an employee an expensive gift while seeking a university contract. What should the employee do?",opts:["Accept it without telling anyone","Review applicable gift rules and seek guidance before accepting","Accept it if no one sees","Give the vendor preferential treatment"],a:1,why:"Gift restrictions can depend on the circumstances and applicable rules. Seek guidance before accepting."},
-{topic:"PRIVACY",q:"Which action best protects someone's personal information?",opts:["Share it in a group chat","Leave it visible on a shared computer","Limit access to authorized individuals","Post it publicly"],a:2,why:"Limiting access reduces unnecessary exposure of personal information."},
-{topic:"RECORDS",q:"An employee maintains university records. What is the best practice?",opts:["Change records to make reports look better","Maintain accurate records according to applicable retention and recordkeeping requirements","Delete records whenever convenient","Share records with unauthorized individuals"],a:1,why:"Records should remain accurate and be handled under applicable recordkeeping and retention requirements."},
-{topic:"RETALIATION",q:"In a compliance context, what does retaliation generally mean?",opts:["Recognizing an employee","Taking adverse action against someone for engaging in protected reporting or other protected activity","Providing training","Reviewing university policies"],a:1,why:"Retaliation generally involves adverse action because someone engaged in protected activity. Specific protections depend on applicable rules."},
-{topic:"PASSWORDS",q:"Which is the strongest password practice?",opts:["Use the same password everywhere","Share your password with coworkers","Use a unique, strong password and approved multifactor authentication","Write your password on a public noticeboard"],a:2,why:"Unique passwords and multifactor authentication help protect accounts."},
-{topic:"ACCURACY",q:"You discover an error in a university report. What should you do?",opts:["Ignore the error","Correct or report it through the appropriate process","Hide the report","Blame someone else"],a:1,why:"Promptly correcting or reporting errors supports reliable records and decisions."},
-{topic:"VENDOR ETHICS",q:"A vendor asks an employee to share confidential information about competing bids. What should the employee do?",opts:["Share the information","Provide only part of the information","Decline and follow applicable procurement and confidentiality procedures","Send the information from a personal email"],a:2,why:"Confidential procurement information should not be disclosed improperly."},
-{topic:"PUBLIC RESOURCES",q:"University equipment is intended for university business. What is the responsible approach?",opts:["Use it for any personal business","Let friends borrow it without authorization","Use it consistently with university policies and authorized purposes","Take it home permanently"],a:2,why:"University resources should be used only for authorized purposes and consistent with policy."},
-{topic:"POLICIES",q:"Why should students and employees understand applicable university policies?",opts:["To avoid accountability","To understand expectations and make informed decisions","To replace professional judgment entirely","To avoid asking questions"],a:1,why:"Policies explain expectations and help guide responsible decisions."},
-{topic:"SAFETY",q:"You notice a spill creating a potential safety hazard in a university building. What should you do?",opts:["Walk away without telling anyone","Post it online","Report the hazard through the appropriate facilities or safety channel","Wait for someone else to notice"],a:2,why:"Reporting hazards helps the appropriate team respond and reduce risk."},
-{topic:"COMPLIANCE",q:"What does compliance mean?",opts:["Following applicable laws, regulations, policies, and procedures","Doing whatever is easiest","Ignoring university rules","Avoiding responsibility"],a:0,why:"Compliance means meeting the requirements that apply to the situation."},
-{topic:"TRANSPARENCY",q:"Which action demonstrates transparency?",opts:["Hide relevant information","Provide accurate and appropriate information to authorized stakeholders","Change facts to avoid criticism","Keep all decisions secret"],a:1,why:"Transparency involves communicating honestly and appropriately with those entitled to the information."},
-{topic:"SOCIAL MEDIA",q:"An employee sees confidential university information in a draft social media post. What should happen?",opts:["Publish it immediately","Share it with personal followers","Ensure the information is authorized for public release before posting","Tag everyone in the department"],a:2,why:"Information should not be published unless disclosure is authorized."},
-{topic:"DATA PROTECTION",q:"What is one way to reduce the risk of exposing sensitive information?",opts:["Collect and share as much information as possible","Use approved secure systems and limit information to what is necessary","Store files on public computers","Disable security protections"],a:1,why:"Use approved systems and limit data collection, access, and sharing to legitimate needs."},
-{topic:"ACCOUNTABILITY",q:"What does accountability mean?",opts:["Take responsibility for your decisions and actions","Blame others","Avoid consequences","Ignore mistakes"],a:0,why:"Accountability means owning your actions and addressing mistakes appropriately."},
-{topic:"TRAINING",q:"Why is regular ethics and compliance training important?",opts:["It eliminates the need for policies","It helps people understand expectations, recognize risks, and make informed decisions","It guarantees no violations will ever occur","It is only useful for new employees"],a:1,why:"Training builds awareness and supports informed, responsible decisions."},
-{topic:"AUDITS",q:"What is one purpose of an audit?",opts:["Hide financial mistakes","Evaluate records, processes, or controls and identify areas for improvement","Punish everyone","Eliminate all university procedures"],a:1,why:"Audits can assess whether records and controls are reliable and identify improvement opportunities."},
-{topic:"FAIRNESS",q:"A committee evaluates applications for a university opportunity. What should guide its decisions?",opts:["Personal favoritism","Family relationships","Consistent, fair, and relevant criteria","Social popularity"],a:2,why:"Consistent, relevant criteria support fair and impartial decisions."},
-{topic:"SPEAK UP",q:"You are unsure whether an action violates university policy. What is the best next step?",opts:["Assume it is acceptable","Ask an appropriate supervisor or university compliance resource for guidance","Ignore the concern","Ask social media followers"],a:1,why:"Seeking guidance before acting can prevent mistakes and support compliance."}
-];
+const firebaseConfig = {
+  apiKey: "AIzaSyBvk_ZpPm0kGpCV-zm0Gqku3R7q6xAiB0E",
+  authDomain: "erm-bingo.firebaseapp.com",
+  databaseURL: "https://erm-bingo-default-rtdb.firebaseio.com",
+  projectId: "erm-bingo",
+  storageBucket: "erm-bingo.firebasestorage.app",
+  messagingSenderId: "546781158632",
+  appId: "1:546781158632:web:9b6774e720175923ee7d5d",
+  measurementId: "G-P81R8Z368X"
+};
+const questions = [{"topic":"HONESTY","q":"A student notices a classmate submitting work that is not their own. Which ethical value is most relevant?","opts":["Competition","Honesty","Convenience","Popularity"]},{"topic":"CONFLICT OF INTEREST","q":"A university employee helps select a vendor owned by a close family member. What should the employee do?","opts":["Approve the vendor immediately","Keep the relationship private","Disclose the relationship and follow applicable procedures","Ask the vendor for a discount"]},{"topic":"CONFIDENTIALITY","q":"An employee has access to confidential student records. What is appropriate?","opts":["Share them with friends","Access or disclose them only when authorized for a legitimate purpose","Post them online","Save them on a public computer"]},{"topic":"PHISHING","q":"You receive an email asking for your FAMU password through an unfamiliar link. What should you do?","opts":["Click the link","Reply with your password","Ignore security concerns","Avoid the link and report the suspicious message through approved channels"]},{"topic":"REPORTING","q":"You witness possible misconduct involving university resources. What is the responsible action?","opts":["Ignore it","Share rumors with classmates","Use an appropriate university reporting channel","Post accusations on social media"]},{"topic":"GIFTS","q":"A vendor offers an employee an expensive gift while seeking a university contract. What should the employee do?","opts":["Accept it without telling anyone","Review applicable gift rules and seek guidance before accepting","Accept it if no one sees","Give the vendor preferential treatment"]},{"topic":"PRIVACY","q":"Which action best protects someone's personal information?","opts":["Share it in a group chat","Leave it visible on a shared computer","Limit access to authorized individuals","Post it publicly"]},{"topic":"RECORDS","q":"An employee maintains university records. What is the best practice?","opts":["Change records to make reports look better","Maintain accurate records according to applicable retention and recordkeeping requirements","Delete records whenever convenient","Share records with unauthorized individuals"]},{"topic":"RETALIATION","q":"In a compliance context, what does retaliation generally mean?","opts":["Recognizing an employee","Taking adverse action against someone for engaging in protected reporting or other protected activity","Providing training","Reviewing university policies"]},{"topic":"PASSWORDS","q":"Which is the strongest password practice?","opts":["Use the same password everywhere","Share your password with coworkers","Use a unique, strong password and approved multifactor authentication","Write your password on a public noticeboard"]},{"topic":"ACCURACY","q":"You discover an error in a university report. What should you do?","opts":["Ignore the error","Correct or report it through the appropriate process","Hide the report","Blame someone else"]},{"topic":"VENDOR ETHICS","q":"A vendor asks an employee to share confidential information about competing bids. What should the employee do?","opts":["Share the information","Provide only part of the information","Decline and follow applicable procurement and confidentiality procedures","Send the information from a personal email"]},{"topic":"PUBLIC RESOURCES","q":"University equipment is intended for university business. What is the responsible approach?","opts":["Use it for any personal business","Let friends borrow it without authorization","Use it consistently with university policies and authorized purposes","Take it home permanently"]},{"topic":"POLICIES","q":"Why should students and employees understand applicable university policies?","opts":["To avoid accountability","To understand expectations and make informed decisions","To replace professional judgment entirely","To avoid asking questions"]},{"topic":"SAFETY","q":"You notice a spill creating a potential safety hazard in a university building. What should you do?","opts":["Walk away without telling anyone","Post it online","Report the hazard through the appropriate facilities or safety channel","Wait for someone else to notice"]},{"topic":"COMPLIANCE","q":"What does compliance mean?","opts":["Following applicable laws, regulations, policies, and procedures","Doing whatever is easiest","Ignoring university rules","Avoiding responsibility"]},{"topic":"TRANSPARENCY","q":"Which action demonstrates transparency?","opts":["Hide relevant information","Provide accurate and appropriate information to authorized stakeholders","Change facts to avoid criticism","Keep all decisions secret"]},{"topic":"SOCIAL MEDIA","q":"An employee sees confidential university information in a draft social media post. What should happen?","opts":["Publish it immediately","Share it with personal followers","Ensure the information is authorized for public release before posting","Tag everyone in the department"]},{"topic":"DATA PROTECTION","q":"What is one way to reduce the risk of exposing sensitive information?","opts":["Collect and share as much information as possible","Use approved secure systems and limit information to what is necessary","Store files on public computers","Disable security protections"]},{"topic":"ACCOUNTABILITY","q":"What does accountability mean?","opts":["Take responsibility for your decisions and actions","Blame others","Avoid consequences","Ignore mistakes"]},{"topic":"TRAINING","q":"Why is regular ethics and compliance training important?","opts":["It eliminates the need for policies","It helps people understand expectations, recognize risks, and make informed decisions","It guarantees no violations will ever occur","It is only useful for new employees"]},{"topic":"AUDITS","q":"What is one purpose of an audit?","opts":["Hide financial mistakes","Evaluate records, processes, or controls and identify areas for improvement","Punish everyone","Eliminate all university procedures"]},{"topic":"FAIRNESS","q":"A committee evaluates applications for a university opportunity. What should guide its decisions?","opts":["Personal favoritism","Family relationships","Consistent, fair, and relevant criteria","Social popularity"]},{"topic":"SPEAK UP","q":"You are unsure whether an action violates university policy. What is the best next step?","opts":["Assume it is acceptable","Ask an appropriate supervisor or university compliance resource for guidance","Ignore the concern","Ask social media followers"]}];
 const $ = id => document.getElementById(id);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const functions = getFunctions(app, "us-central1");
+const startGameCall = httpsCallable(functions, "startGame");
+const submitAnswerCall = httpsCallable(functions, "submitAnswer");
 const lines = [
   ...Array.from({length:5},(_,r)=>Array.from({length:5},(_,c)=>r*5+c)),
   ...Array.from({length:5},(_,c)=>Array.from({length:5},(_,r)=>r*5+c)),
   [0,6,12,18,24],[4,8,12,16,20]
 ];
-let app, db, auth, room="", role="", uid="", order=[], marks=new Set([12]), roomUnsub=null;
-let roomState={};
-
-function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function newOrder(){return shuffle(Array.from({length:24},(_,i)=>i));}
-function cleanRoom(value){return (value||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);}
-function status(message){$("connectionStatus").textContent=message;}
-function playerPath(){return `rooms/${room}/players/${uid}`;}
-function hasBingo(markSet){return lines.some(line=>line.every(cell=>markSet.has(cell)));}
-
-$("connect").addEventListener("click", async()=>{
-  try{
-    const config=JSON.parse($("firebaseConfig").value);
-    if(!config.apiKey || !config.databaseURL) throw new Error("Your config needs apiKey and databaseURL.");
-    app=initializeApp(config,"famu-integrity-bingo");
-    auth=getAuth(app); db=getDatabase(app);
-    const credential=await signInAnonymously(auth); uid=credential.user.uid;
-    status("Connected. Create a room or join using your host's room code.");
-  }catch(error){status("Connection error: "+error.message);}
-});
-
-$("createRoom").addEventListener("click",async()=>{
-  if(!db){status("Connect to Firebase first.");return;}
-  room=cleanRoom($("roomCode").value)||Math.random().toString(36).slice(2,8).toUpperCase();
-  $("roomCode").value=room; role="host";
-  try{
-    await set(ref(db,`rooms/${room}`),{
-      hostUid:uid, createdAt:Date.now(), status:"waiting", calledQuestion:null,
-      players:{}, winners:{}
+let currentUser=null, game=null, selectedQuestion=null, leaderboardUnsub=null, timerHandle=null;
+function isFamu(user){return !!user?.email && user.email.toLowerCase().endsWith("@famu.edu") && user.emailVerified;}
+function formatTime(ms){const total=Math.max(0,Math.floor(ms/1000));return `${String(Math.floor(total/60)).padStart(2,"0")}:${String(total%60).padStart(2,"0")}`;}
+function setAuthMessage(msg){$("authStatus").textContent=msg;}
+function stopTimer(){if(timerHandle){clearInterval(timerHandle);timerHandle=null;}}
+function updateTimer(){if(game?.startedAt && !game.finished){$("timer").textContent=formatTime(Date.now()-game.startedAt);}}
+function listenLeaderboard(){
+  if(leaderboardUnsub)leaderboardUnsub();
+  leaderboardUnsub=onValue(ref(db,"leaderboard"),snap=>{
+    const data=snap.val()||{};
+    const rows=Object.values(data).filter(x=>x && Number.isFinite(Number(x.elapsedMs))).sort((a,b)=>Number(a.elapsedMs)-Number(b.elapsedMs)).slice(0,100);
+    const area=$("leaderboard");area.replaceChildren();
+    if(!rows.length){const p=document.createElement("p");p.className="muted";p.textContent="No completed games yet. Be the first Rattler on the board!";area.append(p);}
+    rows.forEach((entry,i)=>{
+      const row=document.createElement("div");row.className="leader-row";
+      const rank=document.createElement("span");rank.className="rank";rank.textContent=`#${i+1}`;
+      const name=document.createElement("strong");name.textContent=entry.displayName||"Rattler";
+      const time=document.createElement("span");time.className="time";time.textContent=formatTime(entry.elapsedMs);
+      row.append(rank,name,time);area.append(row);
     });
-    $("hostPanel").classList.remove("hidden"); $("playerPanel").classList.add("hidden");
-    fillQuestionPicker(); listenToRoom();
-    status(`Host room ${room} is ready. Share the website link and room code with players.`);
-  }catch(error){status("Could not create room: "+error.message);}
-});
-
-$("joinRoom").addEventListener("click",async()=>{
-  if(!db){status("Connect to Firebase first.");return;}
-  const name=$("playerName").value.trim();
-  room=cleanRoom($("roomCode").value);
-  if(!name){status("Enter your name first.");return;}
-  if(!room){status("Enter the room code.");return;}
-  try{
-    const snapshot=await get(ref(db,`rooms/${room}`));
-    if(!snapshot.exists()){status("Room not found. Check the code with the host.");return;}
-    order=newOrder(); marks=new Set([12]); role="player";
-    await set(ref(db,playerPath()),{name,order,marks:[12],answered:[],bingo:false,joinedAt:Date.now()});
-    $("playerTitle").textContent=`${name}'s card • Room ${room}`;
-    $("playerPanel").classList.remove("hidden"); $("hostPanel").classList.add("hidden");
-    renderBoard(); listenToRoom();
-    status(`Joined room ${room}. Wait for the host to call a question.`);
-  }catch(error){status("Could not join: "+error.message);}
-});
-
-function fillQuestionPicker(){
-  const picker=$("questionPicker");picker.replaceChildren();
-  questions.forEach((q,index)=>{
-    const option=document.createElement("option");
-    option.value=index;option.textContent=`${index+1}. ${q.topic} — ${q.q}`;
-    picker.append(option);
-  });
-}
-function listenToRoom(){
-  if(roomUnsub)roomUnsub();
-  roomUnsub=onValue(ref(db,`rooms/${room}`),snapshot=>{
-    roomState=snapshot.val()||{};
-    if(role==="host")renderHost();
-    if(role==="player"){renderCalledQuestion();renderBoard();}
-  },error=>status("Room listener error: "+error.message));
-}
-function renderHost(){
-  const players=roomState.players||{};
-  const entries=Object.entries(players);
-  $("playerCount").textContent=entries.length;
-  $("winnerCount").textContent=entries.filter(([,p])=>p.bingo).length;
-  const list=$("playerList");list.replaceChildren();
-  if(!entries.length){list.textContent="No players have joined yet.";return;}
-  entries.sort((a,b)=>(a[1].joinedAt||0)-(b[1].joinedAt||0)).forEach(([id,p])=>{
-    const item=document.createElement("div");item.className="players";
-    item.textContent=`${p.name||"Player"} — ${(p.answered||[]).length}/24 correct${p.bingo?" • BINGO!":""}`;
-    list.append(item);
-  });
-}
-function renderCalledQuestion(){
-  const called=roomState.calledQuestion;
-  const area=$("answerOptions");area.replaceChildren();
-  if(!called || called.closed){$("calledQuestion").textContent="Waiting for the host to call a question…";return;}
-  const q=questions[called.index];if(!q)return;
-  $("calledQuestion").textContent=`Question ${called.index+1} • ${q.topic}: ${q.q}`;
-  const player=roomState.players?.[uid];
-  if((player?.answered||[]).includes(called.index)){area.textContent="You answered this question correctly already.";return;}
-  q.opts.forEach((option,index)=>{
-    const button=document.createElement("button");button.className="option";
-    button.textContent=`${String.fromCharCode(65+index)}. ${option}`;
-    button.addEventListener("click",()=>submitAnswer(called.index,index));
-    area.append(button);
-  });
-}
-async function submitAnswer(questionIndex,choice){
-  const playerRef=ref(db,playerPath());let outcome="wrong";
-  try{
-    await runTransaction(playerRef,player=>{
-      if(!player)return player;
-      const answered=player.answered||[];
-      if(answered.includes(questionIndex)){outcome="already";return player;}
-      if(choice===questions[questionIndex].a){
-        const cellIndex=player.order.indexOf(questionIndex);
-        const currentMarks=new Set(player.marks||[12]);
-        if(cellIndex>=0)currentMarks.add(cellIndex<12?cellIndex:cellIndex+1);
-        player.marks=[...currentMarks];player.answered=[...answered,questionIndex];
-        player.bingo=hasBingo(currentMarks);
-        if(player.bingo)player.bingoAt=Date.now();
-        outcome="correct";
-      }
-      return player;
-    });
-    const feedback=$("playerFeedback");
-    feedback.textContent=outcome==="correct"?"Correct! Your square has been marked. "+questions[questionIndex].why:
-      outcome==="already"?"You already answered this question correctly.":"Not quite. "+questions[questionIndex].why+" Try again.";
-  }catch(error){$("playerFeedback").textContent="Could not submit your answer: "+error.message;}
+    $("leaderStatus").textContent=`${rows.length} finisher${rows.length===1?"":"s"}`;
+  },err=>{$("leaderStatus").textContent="Leaderboard unavailable";console.error(err);});
 }
 function renderBoard(){
-  const board=$("playerBoard");if(!board)return;board.replaceChildren();
-  const player=roomState.players?.[uid];
-  if(player){order=player.order||order;marks=new Set(player.marks||[12]);}
+  const board=$("board");board.replaceChildren();
+  if(!game)return;
+  const marks=new Set(game.marks||[12]);
   for(let cell=0;cell<25;cell++){
-    const square=document.createElement("div");
-    square.className="square"+(cell===12?" free":"")+(marks.has(cell)?" marked":"");
-    if(cell===12){square.innerHTML="<b>FREE</b><span>INTEGRITY</span>";}
-    else{
-      const qIndex=order[cell<12?cell:cell-1];
-      square.innerHTML=`<small>QUESTION ${qIndex+1}</small><span>${questions[qIndex].topic}</span>${marks.has(cell)?"<b>✓</b>":""}`;
-    }
-    board.append(square);
+    if(cell===12){const free=document.createElement("div");free.className="square free marked";free.innerHTML="<b>FREE</b><span>INTEGRITY</span>";board.append(free);continue;}
+    const position=cell<12?cell:cell-1;const qIndex=game.order[position];const q=questions[qIndex];
+    const button=document.createElement("button");button.className="square"+(marks.has(cell)?" marked":"")+(selectedQuestion===qIndex?" selected":"");
+    const small=document.createElement("small");small.textContent=`QUESTION ${qIndex+1}`;
+    const topic=document.createElement("span");topic.textContent=q.topic;
+    button.append(small,topic);
+    if(marks.has(cell)){const check=document.createElement("b");check.textContent="✓";button.append(check);}
+    button.disabled=marks.has(cell)||game.finished;
+    button.addEventListener("click",()=>showQuestion(qIndex));
+    board.append(button);
   }
   $("markedCount").textContent=`${marks.size-1}/24`;
-  $("bingoState").textContent=hasBingo(marks)?"BINGO!":"Not yet";
+  $("bingoState").textContent=game.finished?"BINGO!":"Playing";
 }
-$("callQuestion").addEventListener("click",async()=>{
-  if(role!=="host"||!db)return;
-  const index=Number($("questionPicker").value);
-  try{await update(ref(db,`rooms/${room}`),{status:"playing",calledQuestion:{index,closed:false,calledAt:Date.now()}});status(`Question ${index+1} called in room ${room}.`);}
-  catch(error){status("Could not call question: "+error.message);}
-});
-$("closeQuestion").addEventListener("click",async()=>{
-  if(role==="host"&&db)await update(ref(db,`rooms/${room}/calledQuestion`),{closed:true});
-});
-$("resetRound").addEventListener("click",async()=>{
-  if(role!=="host"||!db)return;
-  if(!confirm("Reset every player's card and score for a new round?"))return;
+function showQuestion(index){
+  if(!game||game.finished)return;
+  selectedQuestion=index;const q=questions[index];
+  $("questionPanel").classList.remove("hidden");$("questionTitle").textContent=`Question ${index+1}: ${q.topic}`;$("questionText").textContent=q.q;
+  const options=$("answerOptions");options.replaceChildren();$("answerFeedback").textContent="Choose the best answer.";
+  q.opts.forEach((label,choice)=>{const button=document.createElement("button");button.className="option";button.textContent=`${String.fromCharCode(65+choice)}. ${label}`;button.addEventListener("click",()=>submitAnswer(index,choice,button));options.append(button);});
+  renderBoard();
+}
+async function submitAnswer(questionIndex,choiceIndex,clickedButton){
+  const buttons=[...$("answerOptions").querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);$("answerFeedback").textContent="Checking your answer…";
   try{
-    const snap=await get(ref(db,`rooms/${room}/players`));
-    const players=snap.val()||{};
-    for(const [playerId,player] of Object.entries(players)){
-      await update(ref(db,`rooms/${room}/players/${playerId}`),{
-        order:newOrder(),marks:[12],answered:[],bingo:false,bingoAt:null
-      });
-    }
-    await update(ref(db,`rooms/${room}`),{status:"waiting",calledQuestion:null,winners:{}});
-    status("New round started. Every player's card has been reshuffled.");
-  }catch(error){status("Could not reset round: "+error.message);}
+    const response=await submitAnswerCall({questionIndex,choiceIndex});const result=response.data;
+    if(result.correct){game.marks=result.marks||game.marks;game.answered=result.answered||game.answered;$("answerFeedback").textContent=`Correct! ${result.explanation||"Your square is marked."}`;$("answerFeedback").style.color="var(--green)";}
+    else{$("answerFeedback").textContent=result.alreadyAnswered?"You already answered this question correctly.":`Not quite. ${result.explanation||"Try another answer."}`;$("answerFeedback").style.color="#9b3d18";buttons.forEach(b=>b.disabled=false);if(result.alreadyAnswered)buttons.forEach(b=>b.disabled=true);}
+    if(result.finished){game.finished=true;game.elapsedMs=result.elapsedMs;stopTimer();$("timer").textContent=formatTime(result.elapsedMs);$("completionPanel").classList.remove("hidden");$("completionText").textContent=`Your verified completion time is ${formatTime(result.elapsedMs)}. Your best time is now recorded on the global leaderboard.`;$("gameStatus").textContent="BINGO completed! Your result has been submitted.";}
+    renderBoard();
+  }catch(error){$("answerFeedback").textContent=`Could not check answer: ${error.message}`;buttons.forEach(b=>b.disabled=false);}
+}
+async function startNewGame(){
+  const displayName=$("displayName").value.trim().replace(/\s+/g," ");
+  if(displayName.length<2||displayName.length>30){$("gameStatus").textContent="Enter a display name between 2 and 30 characters.";return;}
+  $("startGame").disabled=true;$("gameStatus").textContent="Creating your randomized card…";
+  try{
+    const response=await startGameCall({displayName});const data=response.data;
+    game={order:data.order,marks:data.marks,startedAt:data.startedAt,displayName:data.displayName,finished:false};selectedQuestion=null;
+    $("gameArea").classList.remove("hidden");$("questionPanel").classList.add("hidden");$("completionPanel").classList.add("hidden");$("timer").textContent="00:00";$("gameStatus").textContent="Your timer is running. Select any square to begin.";
+    renderBoard();stopTimer();timerHandle=setInterval(updateTimer,250);updateTimer();
+  }catch(error){$("gameStatus").textContent=`Could not start game: ${error.message}`;}
+  finally{$("startGame").disabled=false;}
+}
+$("register").addEventListener("click",async()=>{
+  try{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email.endsWith("@famu.edu"))throw new Error("Use your @famu.edu email address.");if(password.length<8)throw new Error("Use a password with at least 8 characters.");const cred=await createUserWithEmailAndPassword(auth,email,password);await sendEmailVerification(cred.user);await signOut(auth);setAuthMessage("Verification email sent. Verify your address, then return and sign in.");}
+  catch(e){setAuthMessage(`Registration error: ${e.message}`);}
 });
-
-// Host-side display of claimed winners. For prize events, validate answers on a trusted server.
+$("login").addEventListener("click",async()=>{
+  try{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email.endsWith("@famu.edu"))throw new Error("Use your @famu.edu email address.");const cred=await signInWithEmailAndPassword(auth,email,password);await reload(cred.user);if(!cred.user.emailVerified){await signOut(auth);throw new Error("Email not verified yet. Open the verification email, then sign in again.");}setAuthMessage("Verified FAMU account signed in.");}
+  catch(e){setAuthMessage(`Sign-in error: ${e.message}`);}
+});
+$("resend").addEventListener("click",async()=>{try{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email.endsWith("@famu.edu"))throw new Error("Enter your @famu.edu address first.");const cred=await signInWithEmailAndPassword(auth,email,password);await reload(cred.user);if(cred.user.emailVerified){setAuthMessage("Your email is already verified. You can continue.");return;}await sendEmailVerification(cred.user);await signOut(auth);setAuthMessage("A new verification email has been sent.");}catch(e){setAuthMessage(`Could not resend: ${e.message}`);}});
+$("logout").addEventListener("click",async()=>{stopTimer();await signOut(auth);});
+$("startGame").addEventListener("click",startNewGame);
+$("playAgain").addEventListener("click",startNewGame);
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  if(user && user.email && user.email.toLowerCase().endsWith("@famu.edu") && user.emailVerified){
+    $("authPanel").classList.add("hidden");$("playPanel").classList.remove("hidden");$("signedInEmail").textContent=`Verified account: ${user.email}`;$("welcomeTitle").textContent="You're signed in. Ready to play?";$("leaderboard").innerHTML='<p class="muted">Loading leaderboard…</p>';listenLeaderboard();setAuthMessage("Verified FAMU account signed in.");
+  }else{
+    $("authPanel").classList.remove("hidden");$("playPanel").classList.add("hidden");$("leaderStatus").textContent="Sign-in required";$("leaderboard").innerHTML='<p class="muted">Sign in with a verified @famu.edu account to view the leaderboard.</p>';if(leaderboardUnsub){leaderboardUnsub();leaderboardUnsub=null;}if(user){setAuthMessage("Your account must use a verified @famu.edu email address. Sign in again after verification.");await signOut(auth);}
+  }
+});
 </script>
-</body>
-</html>
+</body></html>
