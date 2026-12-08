@@ -19,7 +19,7 @@
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut, onAuthStateChanged, reload } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, signOut, reload, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 
@@ -118,15 +118,67 @@ async function startNewGame(){
   }catch(error){$("gameStatus").textContent=`Could not start game: ${error.message}`;}
   finally{$("startGame").disabled=false;}
 }
+
 $("register").addEventListener("click",async()=>{
-  try{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email.endsWith("@famu.edu"))throw new Error("Use your @famu.edu email address.");if(password.length<8)throw new Error("Use a password with at least 8 characters.");const cred=await createUserWithEmailAndPassword(auth,email,password);await sendEmailVerification(cred.user);await signOut(auth);setAuthMessage("Verification email sent. Verify your address, then return and sign in.");}
-  catch(e){setAuthMessage(`Registration error: ${e.message}`);}
+  try{
+    const email=$("email").value.trim().toLowerCase();
+    const password=$("password").value;
+
+    if(!email.endsWith("@famu.edu")) throw new Error("Use your @famu.edu email address.");
+    if(password.length<8) throw new Error("Use a password with at least 8 characters.");
+
+    const cred=await createUserWithEmailAndPassword(auth,email,password);
+    await sendEmailVerification(cred.user);
+    await signOut(auth);
+    setAuthMessage("Verification email sent. Verify your address, then return and sign in.");
+  }catch(e){
+    setAuthMessage(`Registration error: ${e.message}`);
+  }
 });
+
 $("login").addEventListener("click",async()=>{
-  try{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email.endsWith("@famu.edu"))throw new Error("Use your @famu.edu email address.");const cred=await signInWithEmailAndPassword(auth,email,password);await reload(cred.user);if(!cred.user.emailVerified){await signOut(auth);throw new Error("Email not verified yet. Open the verification email, then sign in again.");}setAuthMessage("Verified FAMU account signed in.");}
-  catch(e){setAuthMessage(`Sign-in error: ${e.message}`);}
+  try{
+    const email=$("email").value.trim().toLowerCase();
+    const password=$("password").value;
+
+    if(!email.endsWith("@famu.edu")) throw new Error("Use your @famu.edu email address.");
+
+    const cred=await signInWithEmailAndPassword(auth,email,password);
+    await reload(cred.user);
+
+    if(!cred.user.emailVerified){
+      await signOut(auth);
+      throw new Error("Email not verified yet. Open the verification email, then sign in again.");
+    }
+
+    setAuthMessage("Verified FAMU account signed in.");
+  }catch(e){
+    setAuthMessage(`Sign-in error: ${e.message}`);
+  }
 });
-$("resend").addEventListener("click",async()=>{try{const email=$("email").value.trim().toLowerCase(),password=$("password").value;if(!email.endsWith("@famu.edu"))throw new Error("Enter your @famu.edu address first.");const cred=await signInWithEmailAndPassword(auth,email,password);await reload(cred.user);if(cred.user.emailVerified){setAuthMessage("Your email is already verified. You can continue.");return;}await sendEmailVerification(cred.user);await signOut(auth);setAuthMessage("A new verification email has been sent.");}catch(e){setAuthMessage(`Could not resend: ${e.message}`);}});
+
+$("resend").addEventListener("click",async()=>{
+  try{
+    const email=$("email").value.trim().toLowerCase();
+    const password=$("password").value;
+
+    if(!email.endsWith("@famu.edu")) throw new Error("Enter your @famu.edu address first.");
+
+    const cred=await signInWithEmailAndPassword(auth,email,password);
+    await reload(cred.user);
+
+    if(cred.user.emailVerified){
+      setAuthMessage("Your email is already verified. You can continue.");
+      return;
+    }
+
+    await sendEmailVerification(cred.user);
+    await signOut(auth);
+    setAuthMessage("A new verification email has been sent.");
+  }catch(e){
+    setAuthMessage(`Could not resend: ${e.message}`);
+  }
+});
 $("logout").addEventListener("click",async()=>{stopTimer();await signOut(auth);});
 $("startGame").addEventListener("click",startNewGame);
 $("playAgain").addEventListener("click",startNewGame);
